@@ -3,7 +3,8 @@ import datetime as dt
 from zoneinfo import ZoneInfo
 import exchange_calendars as xc
 
-CALENDAR = xc.get_calendar("XNYS")
+# Explicit range avoids dependency on runner clock/default calendar bounds.
+CALENDAR = xc.get_calendar("XNYS", start="2025-01-01", end="2035-12-31")
 NY = ZoneInfo("America/New_York")
 
 def session_ready(now):
