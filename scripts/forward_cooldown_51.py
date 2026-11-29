@@ -9,6 +9,7 @@ import json
 import math
 import os
 from paper_trade import ROOT, fetch_close, require_same_completed_market_close, us_market_date
+from forward_calendar_51 import session_ready, require_continuity
 
 CONFIG=ROOT/"config"/"forward-cooldown-51.json"
 STATE=ROOT/"data"/"forward-cooldown-51.json"
@@ -135,6 +136,9 @@ def main():
     cfg=get_config()
     now=dt.datetime.now(dt.timezone.utc)
     session=us_market_date(now)
+    if not session_ready(now):
+        print("No completed US session today; no state change",session)
+        return
     if session<dt.date.fromisoformat(cfg["start_date"]):
         print("Frozen forward variant not started:",session)
         return
@@ -142,6 +146,7 @@ def main():
     if state.get("last_processed_market_day") and state["last_processed_market_day"]>=session.isoformat():
         print("Already processed US market session",session)
         return
+    require_continuity(cfg, state, session)
     market={x["ticker"]:fetch_close(x["ticker"]) for x in cfg["frozen_windows"]}
     require_same_completed_market_close(market,now)
     prices={s:quote for s,(day,quote) in market.items()}
