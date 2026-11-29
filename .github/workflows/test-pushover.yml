@@ -1,0 +1,22 @@
+name: ETF Pushover Testnachricht
+on:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test-push:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m unittest discover -s tests -p 'test_paper_pushover.py' -v
+      - name: Send labeled test message only
+        env:
+          ETF_PUSHOVER_USER: ${{ secrets.ETF_PUSHOVER_USER }}
+          ETF_PUSHOVER_TOKEN: ${{ secrets.ETF_PUSHOVER_TOKEN }}
+        run: python scripts/notify_pushover.py --mode test
