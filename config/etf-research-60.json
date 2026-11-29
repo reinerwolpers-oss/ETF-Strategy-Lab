@@ -1,0 +1,25 @@
+{
+  "schema": 1,
+  "mode": "LOCAL_PAPER_READ_ONLY",
+  "research_budget_eur": 500,
+  "broker_orders_enabled": false,
+  "live_orders": false,
+  "candidates": [
+    {
+      "isin": "IE00B53SZB19",
+      "name": "iShares Nasdaq 100 UCITS ETF"
+    },
+    {
+      "isin": "IE00BMC38736",
+      "name": "VanEck Semiconductor UCITS ETF"
+    },
+    {
+      "isin": "IE00BK5BQT80",
+      "name": "Vanguard FTSE All-World UCITS ETF"
+    },
+    {
+      "isin": "IE00B5BMR087",
+      "name": "iShares Core S&P 500 UCITS ETF"
+    }
+  ]
+}
