@@ -24,7 +24,8 @@ class DiscoveryTests(unittest.TestCase):
 
     def test_account_gate(self):
         self.assertTrue(p.paper_account_only(["DU123456"]))
-        for accounts in ([],["U123456"],["DU123456","U123456"],["DU"],["DU1","DU2"]):
+        self.assertTrue(p.paper_account_only(["DU12ABC34"]))
+        for accounts in ([],["U123456"],["DU123456","U123456"],["DU"],["DU1","DU2"],["DU12 34"],["DU12/34"],["U12ABC34"]):
             self.assertFalse(p.paper_account_only(accounts))
 
     def test_contract_matching(self):
