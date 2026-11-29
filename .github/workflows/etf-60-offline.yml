@@ -1,0 +1,24 @@
+name: ETF 6.0 Read-Only Offline Tests
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/ibkr_etf_discovery_60.py'
+      - 'config/etf-research-60.json'
+      - 'tests/test_ibkr_discovery_60.py'
+      - '.github/workflows/etf-60-offline.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/ibkr_etf_discovery_60.py
+      - run: python -m unittest discover -s tests -p 'test_ibkr_discovery_60.py' -v
+      - run: git diff --exit-code -- data config
