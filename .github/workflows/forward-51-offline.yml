@@ -22,7 +22,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
-      - run: python -m pip install exchange-calendars==4.11.3
+      - run: python -m pip install "numpy==2.2.6" "pandas==2.2.3" "exchange-calendars==4.11.3"
       - name: Diagnose calendar dependency
         run: |
           python - <<'PY'
