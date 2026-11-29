@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/eodhd_import_60.py'
+      - 'scripts/eodhd_alarm_60.py'
+      - 'tests/test_eodhd_alarm_60.py'
       - 'scripts/eodhd_research_60.py'
       - 'scripts/eodhd_dashboard_60.py'
       - 'tests/test_eodhd_research_60.py'
@@ -35,4 +37,5 @@ jobs:
       - run: python -m unittest discover -s tests -p 'test_eodhd_import_60.py' -v
       - run: python -m unittest discover -s tests -p 'test_eodhd_research_60.py' -v
       - run: bash -n scripts/install_research_60.sh
+      - run: python -m unittest discover -s tests -p 'test_eodhd_alarm_60.py' -v
       - run: git diff --exit-code -- data config
