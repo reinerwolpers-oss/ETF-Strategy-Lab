@@ -23,7 +23,7 @@ def load_config(path=CONFIG):
     return cfg
 
 def paper_account_only(accounts):
-    return len(accounts) == 1 and bool(re.fullmatch(r"DU[0-9]+", accounts[0]))
+    return len(accounts) == 1 and bool(re.fullmatch(r"DU[A-Z0-9]+", accounts[0]))
 
 def verified_contracts(rows, isin):
     return [r for r in rows if r.get("isin") == isin and r.get("currency") == "EUR"
