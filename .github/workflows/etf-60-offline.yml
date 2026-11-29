@@ -1,0 +1,41 @@
+name: ETF 6.0 Read-Only Offline Tests
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/eodhd_import_60.py'
+      - 'scripts/eodhd_alarm_60.py'
+      - 'tests/test_eodhd_alarm_60.py'
+      - 'scripts/eodhd_research_60.py'
+      - 'scripts/eodhd_dashboard_60.py'
+      - 'tests/test_eodhd_research_60.py'
+      - 'scripts/install_research_60.sh'
+      - 'tests/test_eodhd_import_60.py'
+      - 'scripts/ibkr_etf_discovery_60.py'
+      - 'scripts/ibkr_etf_history_60.py'
+      - 'tests/test_ibkr_history_60.py'
+      - 'config/etf-research-60.json'
+      - 'tests/test_ibkr_discovery_60.py'
+      - '.github/workflows/etf-60-offline.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m py_compile scripts/ibkr_etf_discovery_60.py
+      - run: python -m unittest discover -s tests -p 'test_ibkr_discovery_60.py' -v
+      - run: python -m py_compile scripts/ibkr_etf_history_60.py
+      - run: python -m unittest discover -s tests -p 'test_ibkr_history_60.py' -v
+      - run: python -m pip install numpy==2.2.6 pandas==2.2.3 exchange-calendars==4.11.3
+      - run: python -m unittest discover -s tests -p 'test_eodhd_import_60.py' -v
+      - run: python -m unittest discover -s tests -p 'test_eodhd_research_60.py' -v
+      - run: bash -n scripts/install_research_60.sh
+      - run: python -m unittest discover -s tests -p 'test_eodhd_alarm_60.py' -v
+      - run: git diff --exit-code -- data config
