@@ -1,0 +1,27 @@
+name: ETF Forward 5.1 Offline Tests
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'scripts/forward_calendar_51.py'
+      - 'scripts/forward_cooldown_51.py'
+      - 'tests/test_forward*_51.py'
+      - 'config/forward-cooldown-51.json'
+      - '.github/workflows/forward-51-offline.yml'
+      - '.github/workflows/forward-cooldown-51.yml'
+permissions:
+  contents: read
+jobs:
+  offline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install exchange-calendars==4.11.3
+      - run: python -m unittest discover -s tests -p 'test_forward*_51.py' -v
+      - run: git diff --exit-code -- data config
