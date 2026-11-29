@@ -4,18 +4,6 @@ on:
   workflow_dispatch:
   schedule:
     - cron: '30 23 * * 1-5'
-  push:
-    branches: [main]
-    paths:
-      - 'scripts/paper_trade.py'
-      - 'scripts/notify_paper_events.py'
-      - 'scripts/paper_decisions.py'
-      - 'scripts/daily_quotes.py'
-      - 'config/paper-settings.json'
-      - 'tests/test_paper_safety.py'
-      - 'tests/test_paper_notifications.py'
-      - 'tests/test_paper_market_date.py'
-      - '.github/workflows/paper-trading.yml'
 
 permissions:
   contents: write
@@ -35,7 +23,7 @@ jobs:
           python-version: '3.12'
       - name: Verify Python syntax and safety mode
         run: |
-          python -m py_compile scripts/paper_trade.py scripts/paper_decisions.py scripts/daily_quotes.py scripts/notify_paper_events.py
+          python -m py_compile scripts/paper_trade.py scripts/paper_decisions.py scripts/daily_quotes.py scripts/notify_paper_events.py scripts/notify_pushover.py
           python -c 'import json; c=json.load(open("config/paper-settings.json")); assert c["mode"]=="PAPER_ONLY" and c["broker_connection"] is False and c["live_orders"] is False'
       - name: Offline paper safety tests
         run: python -m unittest discover -s tests -p 'test_paper_*.py' -v
@@ -47,8 +35,9 @@ jobs:
       - name: Notify only on new virtual trades or risk stops
         if: success()
         env:
-          NTFY_TOPIC: ${{ secrets.ETF_NTFY_TOPIC }}
-        run: python scripts/notify_paper_events.py
+          ETF_PUSHOVER_USER: ${{ secrets.ETF_PUSHOVER_USER }}
+          ETF_PUSHOVER_TOKEN: ${{ secrets.ETF_PUSHOVER_TOKEN }}
+        run: python scripts/notify_pushover.py --mode events
       - name: Build daily decision report
         if: always()
         run: python scripts/paper_decisions.py
@@ -64,13 +53,9 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "Update virtual ETF paper portfolio"
           git push
-      - name: Optional ntfy error alert
+      - name: Pushover error alert
         if: ${{ failure() }}
         env:
-          NTFY_TOPIC: ${{ secrets.ETF_NTFY_TOPIC }}
-        run: |
-          if [ -z "$NTFY_TOPIC" ]; then
-            echo "No ETF_NTFY_TOPIC configured; optional push skipped."
-            exit 0
-          fi
-          python scripts/notify_ntfy.py
+          ETF_PUSHOVER_USER: ${{ secrets.ETF_PUSHOVER_USER }}
+          ETF_PUSHOVER_TOKEN: ${{ secrets.ETF_PUSHOVER_TOKEN }}
+        run: python scripts/notify_pushover.py --mode error
