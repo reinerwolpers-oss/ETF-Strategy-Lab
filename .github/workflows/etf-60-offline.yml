@@ -4,6 +4,8 @@ on:
     branches: [main]
     paths:
       - 'scripts/ibkr_etf_discovery_60.py'
+      - 'scripts/ibkr_etf_history_60.py'
+      - 'tests/test_ibkr_history_60.py'
       - 'config/etf-research-60.json'
       - 'tests/test_ibkr_discovery_60.py'
       - '.github/workflows/etf-60-offline.yml'
@@ -21,4 +23,6 @@ jobs:
           python-version: '3.12'
       - run: python -m py_compile scripts/ibkr_etf_discovery_60.py
       - run: python -m unittest discover -s tests -p 'test_ibkr_discovery_60.py' -v
+      - run: python -m py_compile scripts/ibkr_etf_history_60.py
+      - run: python -m unittest discover -s tests -p 'test_ibkr_history_60.py' -v
       - run: git diff --exit-code -- data config
