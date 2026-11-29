@@ -7,19 +7,51 @@
   "candidates": [
     {
       "isin": "IE00B53SZB19",
-      "name": "iShares Nasdaq 100 UCITS ETF"
+      "name": "iShares Nasdaq 100 UCITS ETF",
+      "con_id": 81910701,
+      "symbol": "SXRV",
+      "currency": "EUR",
+      "sec_type": "STK",
+      "primary_exchange": "IBIS2",
+      "research_exchange": "IBIS2",
+      "contract_verified_date": "2026-11-29",
+      "trading_permission_verified": false
     },
     {
       "isin": "IE00BMC38736",
-      "name": "VanEck Semiconductor UCITS ETF"
+      "name": "VanEck Semiconductor UCITS ETF",
+      "con_id": 458525706,
+      "symbol": "SMH",
+      "currency": "EUR",
+      "sec_type": "STK",
+      "primary_exchange": "BVME.ETF",
+      "research_exchange": "IBIS2",
+      "contract_verified_date": "2026-11-29",
+      "trading_permission_verified": false
     },
     {
       "isin": "IE00BK5BQT80",
-      "name": "Vanguard FTSE All-World UCITS ETF"
+      "name": "Vanguard FTSE All-World UCITS ETF",
+      "con_id": 375858281,
+      "symbol": "VWCE",
+      "currency": "EUR",
+      "sec_type": "STK",
+      "primary_exchange": "IBIS2",
+      "research_exchange": "IBIS2",
+      "contract_verified_date": "2026-11-29",
+      "trading_permission_verified": false
     },
     {
       "isin": "IE00B5BMR087",
-      "name": "iShares Core S&P 500 UCITS ETF"
+      "name": "iShares Core S&P 500 UCITS ETF",
+      "con_id": 75776072,
+      "symbol": "SXR8",
+      "currency": "EUR",
+      "sec_type": "STK",
+      "primary_exchange": "IBIS2",
+      "research_exchange": "IBIS2",
+      "contract_verified_date": "2026-11-29",
+      "trading_permission_verified": false
     }
   ]
 }
