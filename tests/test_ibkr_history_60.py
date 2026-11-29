@@ -31,6 +31,11 @@ class HistoryTests(unittest.TestCase):
         self.assertFalse(h.summarize([row],True,[])["session_coverage_verified"])
         for rows,complete,errors in (([row,row],True,[]),([],True,[]),([row],False,[]),([row],True,[162])):
             self.assertEqual(h.summarize(rows,complete,errors)["status"],"NOT_VERIFIED")
+    def test_error_callback_versions(self):
+        for args in ((162,"message"),(162,"message",""),(1795915809991,162,"message",""),(1795915809991,162,"message")):
+            self.assertEqual(h.error_code(args),162)
+        self.assertEqual(h.error_code((1795915809991,2104,"info","")),2104)
+        self.assertEqual(h.error_code(()),"UNKNOWN_CALLBACK")
     def test_read_only(self):
         tree=ast.parse(pathlib.Path(h.__file__).read_text())
         methods={n.func.attr for n in ast.walk(tree) if isinstance(n,ast.Call) and isinstance(n.func,ast.Attribute)}
