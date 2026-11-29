@@ -19,6 +19,14 @@ INFO = {2104, 2106, 2158, 2107, 2108}
 EXPECTED = {"IE00B53SZB19":81910701,"IE00BMC38736":458525706,
             "IE00BK5BQT80":375858281,"IE00B5BMR087":75776072}
 
+def error_code(args):
+    # Old: code, message[, reject JSON]; new: timestamp, code, message[, JSON].
+    if len(args)>=3 and type(args[0]) is int and type(args[1]) is int and isinstance(args[2],str):
+        return args[1]
+    if len(args)>=2 and type(args[0]) is int and isinstance(args[1],str):
+        return args[0]
+    return "UNKNOWN_CALLBACK"
+
 def validate_universe(cfg):
     actual = {x["isin"]:x.get("con_id") for x in cfg["candidates"]}
     if actual != EXPECTED or len(cfg["candidates"]) != 4:
@@ -77,9 +85,10 @@ def probe(cfg):
             if reqId in self.done:
                 self.complete.add(reqId)
                 self.done[reqId].set()
-        def error(self,reqId,errorCode,errorString,*args):
-            if reqId in self.errors and errorCode not in INFO:
-                self.errors[reqId].append(int(errorCode))
+        def error(self,reqId,*args):
+            code=error_code(args)
+            if reqId in self.errors and code not in INFO:
+                self.errors[reqId].append(code)
                 self.done[reqId].set()
     app=Reader()
     results={}
