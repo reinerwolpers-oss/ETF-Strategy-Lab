@@ -42,3 +42,25 @@ jobs:
           git commit -m "Record independent frozen 30-session forward paper observations"
           git pull --rebase
           git push
+      - name: Notify committed forward events
+        env:
+          ETF_PUSHOVER_USER: ${{ secrets.ETF_PUSHOVER_USER }}
+          ETF_PUSHOVER_TOKEN: ${{ secrets.ETF_PUSHOVER_TOKEN }}
+        run: python scripts/notify_forward_51.py --mode events
+      - name: Persist independent notification ledger
+        if: always()
+        run: |
+          if [ ! -f data/forward-51-notifications.json ]; then exit 0; fi
+          git add data/forward-51-notifications.json
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Record forward notification receipts"
+          git pull --rebase
+          git push
+      - name: Forward system error alert
+        if: failure()
+        env:
+          ETF_PUSHOVER_USER: ${{ secrets.ETF_PUSHOVER_USER }}
+          ETF_PUSHOVER_TOKEN: ${{ secrets.ETF_PUSHOVER_TOKEN }}
+        run: python scripts/notify_forward_51.py --mode error
