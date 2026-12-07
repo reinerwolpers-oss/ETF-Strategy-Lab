@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generated_at": "2026-12-04T16:19:15.112001+00:00",
+  "generated_at": "2026-12-07T20:57:22.948319+00:00",
   "currency": "USD",
   "source": "Yahoo Finance unofficial adjusted daily close",
   "training_years": [
@@ -53,14 +53,14 @@
         "mean_net_return": 0.065771,
         "median_net_return": 0.060948,
         "win_rate": 1.0,
-        "worst_net_return": 0.01179
+        "worst_net_return": 0.011789
       },
       "validation": {
         "years": 4,
         "mean_net_return": 0.044727,
         "median_net_return": 0.058841,
         "win_rate": 0.75,
-        "worst_net_return": -0.02252
+        "worst_net_return": -0.022521
       },
       "passes_validation": true
     },
@@ -72,9 +72,9 @@
       "training": {
         "years": 7,
         "mean_net_return": 0.044294,
-        "median_net_return": 0.029436,
+        "median_net_return": 0.029435,
         "win_rate": 1.0,
-        "worst_net_return": 0.003276
+        "worst_net_return": 0.003275
       },
       "validation": {
         "years": 4,
@@ -93,16 +93,16 @@
       "training": {
         "years": 7,
         "mean_net_return": 0.06044,
-        "median_net_return": 0.028194,
+        "median_net_return": 0.028193,
         "win_rate": 1.0,
         "worst_net_return": 0.000806
       },
       "validation": {
         "years": 4,
         "mean_net_return": -0.012806,
-        "median_net_return": -0.013981,
+        "median_net_return": -0.01398,
         "win_rate": 0.5,
-        "worst_net_return": -0.135807
+        "worst_net_return": -0.135808
       },
       "passes_validation": false
     },
@@ -114,7 +114,7 @@
       "training": {
         "years": 7,
         "mean_net_return": 0.016053,
-        "median_net_return": 0.006365,
+        "median_net_return": 0.006364,
         "win_rate": 1.0,
         "worst_net_return": 0.000653
       },
@@ -123,7 +123,7 @@
         "mean_net_return": -0.013527,
         "median_net_return": -0.012929,
         "win_rate": 0.25,
-        "worst_net_return": -0.030558
+        "worst_net_return": -0.030559
       },
       "passes_validation": false
     }
