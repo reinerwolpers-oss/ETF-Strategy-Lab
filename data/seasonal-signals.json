@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generated_at": "2026-12-07T20:57:22.948319+00:00",
+  "generated_at": "2026-12-08T19:41:41.742658+00:00",
   "currency": "USD",
   "source": "Yahoo Finance unofficial adjusted daily close",
   "training_years": [
@@ -50,17 +50,17 @@
       "holding_calendar_days": 56,
       "training": {
         "years": 7,
-        "mean_net_return": 0.065771,
+        "mean_net_return": 0.065772,
         "median_net_return": 0.060948,
         "win_rate": 1.0,
-        "worst_net_return": 0.011789
+        "worst_net_return": 0.01179
       },
       "validation": {
         "years": 4,
         "mean_net_return": 0.044727,
         "median_net_return": 0.058841,
         "win_rate": 0.75,
-        "worst_net_return": -0.022521
+        "worst_net_return": -0.02252
       },
       "passes_validation": true
     },
@@ -72,7 +72,7 @@
       "training": {
         "years": 7,
         "mean_net_return": 0.044294,
-        "median_net_return": 0.029435,
+        "median_net_return": 0.029436,
         "win_rate": 1.0,
         "worst_net_return": 0.003275
       },
@@ -93,14 +93,14 @@
       "training": {
         "years": 7,
         "mean_net_return": 0.06044,
-        "median_net_return": 0.028193,
+        "median_net_return": 0.028194,
         "win_rate": 1.0,
         "worst_net_return": 0.000806
       },
       "validation": {
         "years": 4,
         "mean_net_return": -0.012806,
-        "median_net_return": -0.01398,
+        "median_net_return": -0.013981,
         "win_rate": 0.5,
         "worst_net_return": -0.135808
       },
@@ -123,7 +123,7 @@
         "mean_net_return": -0.013527,
         "median_net_return": -0.012929,
         "win_rate": 0.25,
-        "worst_net_return": -0.030559
+        "worst_net_return": -0.030558
       },
       "passes_validation": false
     }
