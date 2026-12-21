@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generated_at": "2026-12-18T14:16:20.289270+00:00",
+  "generated_at": "2026-12-21T17:05:13.082501+00:00",
   "currency": "USD",
   "source": "Yahoo Finance unofficial adjusted daily close",
   "training_years": [
@@ -53,7 +53,7 @@
         "mean_net_return": 0.065771,
         "median_net_return": 0.060948,
         "win_rate": 1.0,
-        "worst_net_return": 0.01179
+        "worst_net_return": 0.011789
       },
       "validation": {
         "years": 4,
@@ -114,16 +114,16 @@
       "training": {
         "years": 7,
         "mean_net_return": 0.016053,
-        "median_net_return": 0.006365,
+        "median_net_return": 0.006364,
         "win_rate": 1.0,
-        "worst_net_return": 0.000654
+        "worst_net_return": 0.000653
       },
       "validation": {
         "years": 4,
         "mean_net_return": -0.013527,
         "median_net_return": -0.012929,
         "win_rate": 0.25,
-        "worst_net_return": -0.030558
+        "worst_net_return": -0.030559
       },
       "passes_validation": false
     }
