@@ -1,6 +1,6 @@
 {
   "version": 4,
-  "generated_at": "2026-12-31T15:37:47.311238+00:00",
+  "generated_at": "2027-01-01T15:58:14.772626+00:00",
   "currency": "USD",
   "source": "Yahoo Finance unofficial adjusted daily close",
   "training_years": [
@@ -16,12 +16,34 @@
     2022,
     2023,
     2024,
-    2025
+    2025,
+    2026
   ],
   "roundtrip_cost_assumption": 0.004,
   "search": "7-day entry grid; 14/21/28/42/56-day holds; one best trained candidate per ETF",
   "disclaimer": "RESEARCH ONLY. No orders. Multiple testing, index membership, price and currency risks apply. Signals not verified trading instructions.",
   "candidates": [
+    {
+      "ticker": "MTUM",
+      "description": "Momentum-Faktor",
+      "entry_month_day": "04-02",
+      "holding_calendar_days": 56,
+      "training": {
+        "years": 7,
+        "mean_net_return": 0.06044,
+        "median_net_return": 0.028194,
+        "win_rate": 1.0,
+        "worst_net_return": 0.000806
+      },
+      "validation": {
+        "years": 5,
+        "mean_net_return": 0.044924,
+        "median_net_return": 0.012209,
+        "win_rate": 0.6,
+        "worst_net_return": -0.135807
+      },
+      "passes_validation": true
+    },
     {
       "ticker": "SMH",
       "description": "Halbleiter",
@@ -35,13 +57,13 @@
         "worst_net_return": -0.029923
       },
       "validation": {
-        "years": 4,
-        "mean_net_return": 0.088123,
-        "median_net_return": 0.066908,
-        "win_rate": 0.75,
-        "worst_net_return": -0.00541
+        "years": 5,
+        "mean_net_return": 0.024216,
+        "median_net_return": 0.04888,
+        "win_rate": 0.6,
+        "worst_net_return": -0.231411
       },
-      "passes_validation": true
+      "passes_validation": false
     },
     {
       "ticker": "QQQ",
@@ -50,17 +72,17 @@
       "holding_calendar_days": 56,
       "training": {
         "years": 7,
-        "mean_net_return": 0.065771,
+        "mean_net_return": 0.065772,
         "median_net_return": 0.060948,
         "win_rate": 1.0,
-        "worst_net_return": 0.011789
+        "worst_net_return": 0.01179
       },
       "validation": {
-        "years": 4,
-        "mean_net_return": 0.044727,
-        "median_net_return": 0.058841,
-        "win_rate": 0.75,
-        "worst_net_return": -0.02252
+        "years": 5,
+        "mean_net_return": 0.023323,
+        "median_net_return": 0.046919,
+        "win_rate": 0.6,
+        "worst_net_return": -0.062292
       },
       "passes_validation": true
     },
@@ -77,34 +99,13 @@
         "worst_net_return": 0.003275
       },
       "validation": {
-        "years": 4,
-        "mean_net_return": -0.006499,
-        "median_net_return": 0.026711,
-        "win_rate": 0.75,
+        "years": 5,
+        "mean_net_return": 0.021515,
+        "median_net_return": 0.032096,
+        "win_rate": 0.8,
         "worst_net_return": -0.125954
       },
-      "passes_validation": false
-    },
-    {
-      "ticker": "MTUM",
-      "description": "Momentum-Faktor",
-      "entry_month_day": "04-02",
-      "holding_calendar_days": 56,
-      "training": {
-        "years": 7,
-        "mean_net_return": 0.06044,
-        "median_net_return": 0.028194,
-        "win_rate": 1.0,
-        "worst_net_return": 0.000806
-      },
-      "validation": {
-        "years": 4,
-        "mean_net_return": -0.012806,
-        "median_net_return": -0.013981,
-        "win_rate": 0.5,
-        "worst_net_return": -0.135808
-      },
-      "passes_validation": false
+      "passes_validation": true
     },
     {
       "ticker": "BND",
@@ -119,10 +120,10 @@
         "worst_net_return": 0.000653
       },
       "validation": {
-        "years": 4,
-        "mean_net_return": -0.013527,
-        "median_net_return": -0.012929,
-        "win_rate": 0.25,
+        "years": 5,
+        "mean_net_return": -0.010913,
+        "median_net_return": -0.008108,
+        "win_rate": 0.2,
         "worst_net_return": -0.030559
       },
       "passes_validation": false
